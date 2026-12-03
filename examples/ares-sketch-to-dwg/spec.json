@@ -1,0 +1,40 @@
+{
+  "source": "Hand-drawn floor plan photo (office-sketch.png): one room labelled 'Office', one door in the south wall. Note on sketch: 'walls 24 cm (all dims in m)'",
+  "units": "mm (INSUNITS 4)",
+  "scale": "1:50 (DIMSCALE 50)",
+  "origin": "lower-left outside corner of the walls at 0,0",
+  "layers": { "walls": "Walls", "doors": "Doors", "windows": "Windows", "dimensions": "Dims", "text": "Text" },
+  "walls": {
+    "outline": { "type": "rectangle", "width": 6000, "height": 4000, "measure": "outside", "basis": "written (6,00 and 4,00; dimension lines run to the outer faces)" },
+    "exterior_thickness": { "value": 240, "basis": "written (sketch note and user)" },
+    "interior_walls": { "count": 0, "note": "User gave 11.5 cm for interior walls, but the sketch shows none. None drawn." },
+    "drawing": "one closed polyline on Walls with the door opening cut out (U-shaped wall band)"
+  },
+  "openings": [
+    {
+      "type": "door",
+      "wall": "south",
+      "width": { "value": 900, "basis": "written (0,90)" },
+      "position": { "value": "centred: jambs at x = 2550 and x = 3450", "basis": "estimated from the sketch (not dimensioned); measured ~2550 from the left outer corner" },
+      "hinge": { "value": "left jamb (x = 2550), on the inner wall face", "basis": "estimated from the sketch" },
+      "swing": { "value": "into the room, 90°: leaf 2550,240 to 2550,1140, arc radius 900 centred at 2550,240", "basis": "estimated from the sketch" }
+    }
+  ],
+  "windows": { "count": 0, "note": "None shown on the sketch. Layer Windows created and left empty." },
+  "dimensions": [
+    { "what": "overall width 6000", "from": "0,0", "to": "6000,0", "line_at": "y = -1000", "layer": "Dims" },
+    { "what": "overall height 4000", "from": "6000,0", "to": "6000,4000", "line_at": "x = 7000", "layer": "Dims" },
+    { "what": "door opening 900 (dimensioned on the sketch)", "from": "2550,0", "to": "3450,0", "line_at": "y = -500", "layer": "Dims" }
+  ],
+  "labels": [{ "text": "Office", "position": "room centre 3000,2000", "height": 175, "justification": "middle centre", "layer": "Text" }],
+  "checks": {
+    "wall outline closed": true,
+    "wall outline vertices": 12,
+    "inner clear size": "5520 x 3520",
+    "wall area (plan, door opening excluded)": "4,353,600 mm² = 6000×4000 − 5520×3520 − 900×240",
+    "extents of walls": "0,0 to 6000,4000",
+    "doors": 1,
+    "windows": 0,
+    "dimension values": [6000, 4000, 900]
+  }
+}

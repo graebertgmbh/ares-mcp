@@ -1,0 +1,10 @@
+source_layer,entities,content,target_layer,confidence,action,target_colour,target_linetype,target_lineweight_mm,note
+0,0,-,0,special,keep,,,,"Layer 0 is never renamed or merged"
+walls,2,2 closed polylines (outer and inner wall outline),A-WALL,likely,rename,1,Continuous,0.50,
+Door,2,2 lines (door jambs in south wall),A-DOOR,likely,rename,3,Continuous,0.25,
+glass,2,2 lines (window jambs in east wall),A-GLAZ,likely,rename,4,Continuous,0.25,
+dim,1,1 plain line (no dimension entity),A-ANNO-DIMS,likely,rename,2,Continuous,0.18,"Content mismatch: holds a plain line, not a dimension"
+txt,1,1 text 'Office',A-ANNO-TEXT,likely,rename,7,Continuous,0.25,
+Furniture,1,1 closed polyline (table/desk),A-FURN,likely,rename,8,Continuous,0.18,
+grid lines,2,2 lines (axes through origin),A-GRID,likely,rename,9,CENTER,0.18,"CENTER linetype not loaded yet; loaded via the layer command"
+Layer1,1,1 circle r=300,(none),unsure,leave as is,,,,"No name or content hint; not mapped"

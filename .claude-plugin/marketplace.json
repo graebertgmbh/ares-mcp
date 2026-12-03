@@ -1,0 +1,20 @@
+{
+  "name": "graebert",
+  "owner": {
+    "name": "Graebert GmbH",
+    "url": "https://www.graebert.com"
+  },
+  "metadata": {
+    "description": "Official Graebert plugins: AI-powered DWG automation with ARES."
+  },
+  "plugins": [
+    {
+      "name": "ares",
+      "source": "./plugins/ares",
+      "description": "Connects Claude Code to ARES Commander / ARES Mechanical (MCP) and adds skills for reliable DWG automation.",
+      "version": "0.1.0",
+      "category": "design",
+      "keywords": ["dwg", "cad", "ares", "dwg-automation", "mechanical"]
+    }
+  ]
+}

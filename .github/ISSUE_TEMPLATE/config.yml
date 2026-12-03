@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ARES product support & licensing
+    url: https://help.graebert.com
+    about: Questions about ARES itself, licences and installation
+  - name: Setup guide
+    url: https://help.graebert.com/en/articles/17733690-connect-ares-commander-to-ai-assistants-with-the-ares-mcp-server
+    about: Connect ARES Commander to AI assistants with the ARES MCP server

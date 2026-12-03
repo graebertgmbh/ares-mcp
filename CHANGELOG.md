@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+- Setup guide for the built-in MCP server of ARES Commander, ARES Mechanical and ARES Electrical 2027 SP2: `MCPSTART` / `MCPSTATUS` / `MCPSTOP`, client snippets and changing the port.
+- Connector `@graebert/ares-mcp` as an npm package and MCP Bundle, and the MCP Registry entry `com.graebert/ares-commander`. ARES Mechanical and ARES Electrical have their own connectors with the same tools: `@graebert/ares-mechanical-mcp` (`com.graebert/ares-mechanical`) and `@graebert/ares-electrical-mcp` (`com.graebert/ares-electrical`), each also as an MCP Bundle. It gives friendly errors, waits for ARES at start-up and recovers sessions.
+- Claude Code plugin `ares` with 7 DWG automation skills; it connects through the connector.
+- `docs/TOOLS.md`: the tools of the built-in MCP server, generated from a live ARES instance.
+- DWG automation recipes.
+- Reference runs (`examples/`): one recorded run per skill (prompt, conversation, every tool call, checks and a render), with the setup scripts for their sample drawings. The skills were refined from what the runs showed: file prompts, plot scale, layer renames, title block checks, placeholder values and pipeline testing.

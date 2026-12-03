@@ -1,0 +1,1278 @@
+{
+  "edition": "mechanical",
+  "server": {
+    "name": "ares-mcp-server",
+    "version": "0.1.0"
+  },
+  "capturedAt": "2026-12-04",
+  "tools": [
+    {
+      "name": "app__launch",
+      "description": "Confirm the application is ready and return session info.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "app__get_info",
+      "description": "Return application version, Qt version, OS info, and loaded plugin list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "doc__summary",
+      "description": "Return current document state summary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeCounts": {
+            "default": true,
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "doc__save_as",
+      "description": "Save current document to a new path.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "doc__get_selection",
+      "description": "Return the current selection set with entity handles and class names.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "doc__get_layers",
+      "description": "Return the layer table with name, on/off, frozen, locked, and color.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "doc__get_current_command",
+      "description": "Return the active command name, quiescent state, LISP/script status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "doc__list_open",
+      "description": "List all open documents with filenames and active state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "doc__activate",
+      "description": "Switch to another open document by filename or index.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "index": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "name": "doc__verify_saved",
+      "description": "Verify a saved file exists on disk with non-zero size. Optionally check entity count matches expected value.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "expectedEntityCount": {
+            "description": "Expected entity count for integrity check. Optional.",
+            "type": "integer"
+          },
+          "path": {
+            "description": "Path to verify. If omitted, uses active document's path.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "sysvar__get",
+      "description": "Read a system variable value by name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "System variable name (e.g., DIMSCALE, FILEDIA)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "sysvar__set",
+      "description": "Set a system variable value.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "description": "Value to set (type must match variable's expected type)"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "session__get_state",
+      "description": "Return a single snapshot of the whole editing session: active document (name/path/dirty), command line (active command + quiescent), current selection, viewport state, and undo availability. Use this FIRST to orient before acting, instead of calling doc__summary + cmdline__get_state + doc__get_selection + view__get_state + doc__get_undo_stack separately. Prefer this over a screenshot for verifying that an edit took effect.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "description": "Optional list of sections to return. Omit for all. One or more of: document, command, selection, view, undo.",
+            "items": {
+              "enum": [
+                "document",
+                "command",
+                "selection",
+                "view",
+                "undo"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "name": "doc__get_entities",
+      "description": "Iterate model space entities. Returns handles, class names, layers, bounding boxes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "properties": {
+              "className": {
+                "type": "string"
+              },
+              "layer": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "maxCount": {
+            "default": 1000,
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "name": "doc__get_properties",
+      "description": "Return detailed properties of a specific entity by its handle.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "handle"
+        ]
+      }
+    },
+    {
+      "name": "doc__get_blocks",
+      "description": "Enumerate block definitions with reference counts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeAnonymous": {
+            "default": false,
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "doc__get_xrefs",
+      "description": "List external references with path and resolve status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "doc__get_undo_stack",
+      "description": "Return undo availability and recent command history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "doc__modify_entity",
+      "description": "Modify properties of any entity by handle. Uses the FXPROPERTIES PE system for universal support of all entity types including complex ones like hatches, dimensions, block references, mleaders, splines, etc.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string"
+          },
+          "properties": {
+            "description": "Object with property names as keys and new values. Use doc__get_properties to discover available property names for an entity.",
+            "type": "object"
+          }
+        },
+        "required": [
+          "handle",
+          "properties"
+        ]
+      }
+    },
+    {
+      "name": "doc__select_entity",
+      "description": "Programmatically select entities by their handles. Selected entities are highlighted in the viewport.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "append": {
+            "default": false,
+            "description": "If true, add to current selection instead of replacing it",
+            "type": "boolean"
+          },
+          "handles": {
+            "description": "Array of entity handles to select",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "handles"
+        ]
+      }
+    },
+    {
+      "name": "doc__create_mtext",
+      "description": "Create an MTEXT entity with the given text at an insertion point (default 100,100,0), height, width, and rotation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "height": {
+            "default": 2.5,
+            "description": "Text height.",
+            "type": "number"
+          },
+          "point": {
+            "description": "Insertion point. Defaults to {x: 100, y: 100, z: 0}.",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "rotation": {
+            "default": 0,
+            "description": "Rotation angle in degrees.",
+            "type": "number"
+          },
+          "text": {
+            "description": "Text content of the MTEXT entity.",
+            "type": "string"
+          },
+          "width": {
+            "default": 100,
+            "description": "MTEXT bounding box width.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "doc__generate_profile",
+      "description": "Generate a 2D hidden-line profile of solids/surfaces/bodies/regions in the target space, projected along the current view or a named orthographic/iso direction, using the kernel HLR engine. Profile curves are placed on a profile layer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "direction": {
+            "description": "Projection direction: current (active view, default), top, bottom, front, back, left, right, or iso.",
+            "type": "string"
+          },
+          "layer": {
+            "description": "Layer name for the generated profile curves (created if missing). Default: PROFILE.",
+            "type": "string"
+          },
+          "space": {
+            "description": "Target space to read solids from and write the profile into: model (default), current, or paper.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "doc__generate_base_views",
+      "description": "Generate a VIEWBASE-style multi-view orthographic layout of the model-space solids. Each requested direction is projected with the kernel HLR engine and laid out in aligned positions (front, top above, right beside, etc.) on its own VIEW-<dir> layer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "gap": {
+            "description": "Spacing between adjacent views in drawing units. Default: half the largest model dimension.",
+            "type": "number"
+          },
+          "layerPrefix": {
+            "description": "Layer name prefix for each generated view (suffixed by the view name). Default: VIEW-.",
+            "type": "string"
+          },
+          "space": {
+            "description": "Output space for the generated views: model (default), current, or paper. Source solids are always read from model space.",
+            "type": "string"
+          },
+          "views": {
+            "description": "List of view directions to generate: front, back, top, bottom, left, right, iso. Default: [front, top, right].",
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "name": "doc__create_section",
+      "description": "Create a SECTIONPLANE-style cross-section of the model-space 3D solids by a cutting plane (axis through the model centre by default, or an explicit origin/normal with optional offset). Resulting section regions are placed on a section layer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "axis": {
+            "description": "Cutting-plane normal axis: x, y, or z (default z). Plane passes through the model centre. Ignored if normal is given.",
+            "type": "string"
+          },
+          "layer": {
+            "description": "Layer for the generated section regions (created if missing). Default: SECTION.",
+            "type": "string"
+          },
+          "normal": {
+            "description": "Explicit cutting-plane normal [x,y,z] (overrides axis).",
+            "type": "array"
+          },
+          "offset": {
+            "description": "Distance to shift the plane along its normal from the origin. Default 0.",
+            "type": "number"
+          },
+          "origin": {
+            "description": "Explicit cutting-plane origin [x,y,z] (defaults to the model centre).",
+            "type": "array"
+          },
+          "space": {
+            "description": "Output space: model (default), current, or paper.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "cmd__run",
+      "description": "Execute a named CAD command with optional arguments. Use English command names (e.g., CIRCLE, LINE, ARC) - the server automatically handles locale-independent execution.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "args": {
+            "description": "Command arguments, each sent as a separate input",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "command": {
+            "description": "Command name (e.g., LINE, CIRCLE, ZOOM). Always use the English command name - the server automatically prefixes with underscore (_) to ensure language-independent execution across all locales (German, French, etc.).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command"
+        ]
+      }
+    },
+    {
+      "name": "cmd__run_lisp",
+      "description": "Execute a LISP expression and return the result.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "expression": {
+            "description": "LISP expression, e.g. (+ 1 2) or (command \"_LINE\" \"0,0\" \"10,10\" \"\"). Always prefix command names with underscore (_) inside LISP for locale-independent execution.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expression"
+        ]
+      }
+    },
+    {
+      "name": "cmd__run_macro",
+      "description": "Execute a macro expression string.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "expression": {
+            "description": "Macro expression, e.g. ^C^C_LINE or _CIRCLE;0,0;10;. Always prefix command names with underscore (_) for locale-independent execution.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expression"
+        ]
+      }
+    },
+    {
+      "name": "command__get_metadata",
+      "description": "Get metadata for a CAD command including description and icons.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "description": "Command name (e.g., LINE, CIRCLE)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command"
+        ]
+      }
+    },
+    {
+      "name": "command__list",
+      "description": "List all available CAD commands with their metadata.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "view__get_state",
+      "description": "Return the current active viewport's graphics state (center, zoom, direction).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "view__get_cursor_position",
+      "description": "Return the current cursor position in world coordinates from the InputPointManager.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "view__get_snap_settings",
+      "description": "Return snap, grid, ortho, and osnap mode settings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "view__get_extents",
+      "description": "Return the drawing extents bounding box (min/max points).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "view__zoom",
+      "description": "Execute a ZOOM command with the specified mode.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "default": "extents",
+            "description": "Zoom mode: extents, all, window, previous, or a scale factor",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "view__get_viewports",
+      "description": "List all viewports with geometry and active state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "view__render_to_file",
+      "description": "Render the current viewport to a high-res PNG file for QA review. Better than screen capture for annotation readability checks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "description": "Image format. Defaults to extension of outputPath, or 'png' if omitted.",
+            "enum": [
+              "png",
+              "jpg",
+              "bmp"
+            ],
+            "type": "string"
+          },
+          "height": {
+            "default": 1080,
+            "description": "Output image height in pixels.",
+            "type": "integer"
+          },
+          "outputPath": {
+            "description": "Output file path. If omitted, saves to temp with timestamp.",
+            "type": "string"
+          },
+          "width": {
+            "default": 1920,
+            "description": "Output image width in pixels.",
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "name": "doc__get_statistics",
+      "description": "Return per-layer and per-class entity breakdown with extents. Richer than doc__summary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "doc__validate",
+      "description": "Run drawing validation checks. Returns pass/fail with per-check results including severity, message, and affected entity handles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "description": "Optional list of check IDs to run. If omitted, all checks run.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "name": "doc__get_dimensions",
+      "description": "Enumerate all dimension entities with measured values, text overrides, positions, and associated geometry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "layer": {
+            "description": "Optional layer filter.",
+            "type": "string"
+          },
+          "maxCount": {
+            "default": 1000,
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "name": "doc__check_dimension_coverage",
+      "description": "Check which target entities (by layer/block pattern) have nearby dimensions. Returns coverage percentage and list of undimensioned entities.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "proximityTolerance": {
+            "default": 50,
+            "description": "Max distance from entity to count as dimensioned.",
+            "type": "number"
+          },
+          "targetBlockPatterns": {
+            "description": "Block name patterns (glob) whose inserts should be dimensioned.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "targetLayers": {
+            "description": "Layers whose entities should be dimensioned.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "name": "doc__get_text_entities",
+      "description": "Extract all text/mtext/mleader/dimension text strings with handle, layer, position, style, and content.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "layer": {
+            "description": "Optional layer filter.",
+            "type": "string"
+          },
+          "maxCount": {
+            "default": 1000,
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "name": "doc__set_text",
+      "description": "Set the text content of a text/mtext entity by handle. Returns the verified new value.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "description": "Entity handle of the text/mtext entity.",
+            "type": "string"
+          },
+          "text": {
+            "description": "New text content to set.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "handle",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "qa__check_annotation_readability",
+      "description": "Detect overlapping annotation bounding boxes and too-small text. Returns overlap pairs and tiny-text entities with handles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "minTextHeight": {
+            "description": "Minimum text height in model units to be considered readable. Default uses DIMSCALE.",
+            "type": "number"
+          },
+          "overlapThreshold": {
+            "default": 0.3,
+            "description": "Overlap ratio threshold (0-1). Bounding boxes overlapping more than this are flagged.",
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "ui__find",
+      "description": "Find UI elements by objectName, accessibleName, or className.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "string"
+          },
+          "objectName": {
+            "type": "string"
+          },
+          "visibleOnly": {
+            "default": true,
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "ui__get_tree",
+      "description": "Return the widget tree starting from all top-level windows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "depth": {
+            "default": 3,
+            "type": "integer"
+          },
+          "visibleOnly": {
+            "default": true,
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "ui__capture_screenshot",
+      "description": "Capture a screenshot of the application or a specific widget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "default": "screen",
+            "description": "'screen' for full screen, 'viewport' for drawing viewport only, or objectName of widget",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "ui__find_by_text",
+      "description": "Find UI elements by their visible text, label, title, or tooltip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "maxResults": {
+            "default": 50,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Text to search for (case-insensitive substring match)",
+            "type": "string"
+          },
+          "visibleOnly": {
+            "default": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "ui__get_combobox_items",
+      "description": "Read all items from a QComboBox.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "description": "objectName of the QComboBox widget",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "ui__select_combobox_item",
+      "description": "Select item in a QComboBox by index or text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "description": "0-based item index to select",
+            "type": "integer"
+          },
+          "target": {
+            "description": "objectName of the QComboBox widget",
+            "type": "string"
+          },
+          "text": {
+            "description": "Item text to select (used if index is not provided)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "ui__get_tabs",
+      "description": "Read all tabs from a QTabWidget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "description": "objectName of the QTabWidget",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "ui__switch_tab",
+      "description": "Switch to a tab in a QTabWidget by index or text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "description": "0-based tab index to switch to",
+            "type": "integer"
+          },
+          "target": {
+            "description": "objectName of the QTabWidget",
+            "type": "string"
+          },
+          "text": {
+            "description": "Tab text to switch to (used if index is not provided)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "ui__get_widget_properties",
+      "description": "Generic property inspector for any widget (button, combobox, lineedit, tab).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "description": "objectName of the widget to inspect",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "ui__get_start_page_state",
+      "description": "Report whether the Start Page feature is enabled, whether the Start Page widget currently exists/is visible, whether a drawing document is active, and whether the Start Page is the active state (enabled with no active document) - use this before deciding whether drawing-specific commands or palettes can be used. The Start Page tab is a custom QTabBar, not a QTabWidget, so it is not visible via ui__get_tabs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "ui__wait_for_widget",
+      "description": "Wait for a widget to appear and be visible/enabled.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "description": "objectName of the widget to wait for",
+            "type": "string"
+          },
+          "timeoutMs": {
+            "default": 5000,
+            "description": "Timeout in milliseconds (default 5000)",
+            "type": "integer"
+          },
+          "waitForEnabled": {
+            "default": true,
+            "description": "Wait for widget to be enabled (default true)",
+            "type": "boolean"
+          },
+          "waitForVisible": {
+            "default": true,
+            "description": "Wait for widget to be visible (default true)",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "ui__invoke",
+      "description": "Invoke a button click or action trigger by objectName. No coordinates needed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "description": "objectName of button or action to invoke",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "ui__set_text",
+      "description": "Set the text value of a QLineEdit, QTextEdit, QPlainTextEdit, or QComboBox.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "ui__activate_start_page",
+      "description": "Switch the active document tab to the Start Page (equivalent to clicking the Start Page tab). Fails if the Start Page feature is disabled for this session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "ui__press_shortcut",
+      "description": "Synthesize a key press with optional modifiers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keys": {
+            "description": "Key to press: A-Z, F1-F12, Escape, Return, Space, Delete, etc.",
+            "type": "string"
+          },
+          "modifiers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "keys"
+        ]
+      }
+    },
+    {
+      "name": "ui__drag",
+      "description": "Drag from one point to another with configurable button and steps.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "button": {
+            "default": "left",
+            "type": "string"
+          },
+          "fromX": {
+            "type": "integer"
+          },
+          "fromY": {
+            "type": "integer"
+          },
+          "steps": {
+            "default": 10,
+            "type": "integer"
+          },
+          "toX": {
+            "type": "integer"
+          },
+          "toY": {
+            "type": "integer"
+          },
+          "viewport": {
+            "default": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fromX",
+          "fromY",
+          "toX",
+          "toY"
+        ]
+      }
+    },
+    {
+      "name": "ui__get_context_menu",
+      "description": "Read the currently active context menu items.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "ui__click_context_menu_item",
+      "description": "Trigger a context menu item by its text label.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "description": "Menu item text or array of text for nested items"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "ui__activate_dialog_tab",
+      "description": "Switch a tab inside a specific dialog, scoped by the dialog's objectName or class name. Use this instead of ui__switch_tab for dialog tabs whose QTabWidget name collides with other open widgets (e.g. \"tabWidget\").",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dialog": {
+            "description": "objectName or class name of the dialog/top-level window that owns the tab widget (e.g. \"CFxDlgDimStyleModify\"). The tab search is scoped to this dialog.",
+            "type": "string"
+          },
+          "index": {
+            "description": "0-based tab index to activate (used if 'text' is not provided).",
+            "type": "integer"
+          },
+          "tab": {
+            "description": "Optional objectName of a specific QTabWidget within the dialog (when the dialog has more than one).",
+            "type": "string"
+          },
+          "text": {
+            "description": "Tab label to activate (case-insensitive). Use this or 'index'.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dialog"
+        ]
+      }
+    },
+    {
+      "name": "ui__switch_start_page_tab",
+      "description": "Switch between the Start Page's Home, My Setup, and Learn tabs. Fails if the Start Page is disabled, not currently shown, or the requested tab is not available (e.g. Learn can be hidden by configuration).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tab": {
+            "description": "Start Page tab label, e.g. Home, My Setup, or Learn.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tab"
+        ]
+      }
+    },
+    {
+      "name": "ui__select_start_page_files_view",
+      "description": "Switch which file list is shown on the Start Page's Home tab: Recent Files, Favorite Files, or Sample Files. Fails if the Start Page is disabled, not currently shown, or the requested view name is not recognized.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "description": "File list to show on the Start Page Home tab: Recent Files, Favorite Files, or Sample Files.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "view"
+        ]
+      }
+    },
+    {
+      "name": "mouse__click",
+      "description": "Click at pixel (x,y) with configurable button (left/right/middle) and modifiers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "button": {
+            "default": "left",
+            "description": "left, right, or middle",
+            "type": "string"
+          },
+          "modifiers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "viewport": {
+            "default": true,
+            "type": "boolean"
+          },
+          "widgetName": {
+            "type": "string"
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "name": "mouse__double_click",
+      "description": "Double-click at pixel (x,y).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "button": {
+            "default": "left",
+            "type": "string"
+          },
+          "modifiers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "viewport": {
+            "default": true,
+            "type": "boolean"
+          },
+          "widgetName": {
+            "type": "string"
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "name": "mouse__move",
+      "description": "Move cursor to pixel position, optionally interpolating from a start point.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromX": {
+            "type": "integer"
+          },
+          "fromY": {
+            "type": "integer"
+          },
+          "steps": {
+            "default": 1,
+            "type": "integer"
+          },
+          "viewport": {
+            "default": true,
+            "type": "boolean"
+          },
+          "widgetName": {
+            "type": "string"
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "name": "mouse__wheel",
+      "description": "Scroll the mouse wheel at a pixel position.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "delta": {
+            "description": "Scroll amount: positive=up, negative=down. 1 notch = 1 unit.",
+            "type": "integer"
+          },
+          "modifiers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "viewport": {
+            "default": true,
+            "type": "boolean"
+          },
+          "widgetName": {
+            "type": "string"
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "delta"
+        ]
+      }
+    },
+    {
+      "name": "screenshot__compare",
+      "description": "Compare two images pixel-by-pixel with tolerance. Returns similarity ratio and diff image.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actual": {
+            "description": "Path to the actual screenshot image",
+            "type": "string"
+          },
+          "baseline": {
+            "description": "Path to the baseline/expected image",
+            "type": "string"
+          },
+          "threshold": {
+            "default": 0.95,
+            "description": "Minimum similarity ratio (0.0-1.0) to pass. Default 0.95.",
+            "type": "number"
+          },
+          "tolerance": {
+            "default": 5,
+            "description": "Per-channel pixel tolerance (0-255). Default 5.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "actual",
+          "baseline"
+        ]
+      }
+    }
+  ],
+  "resources": [],
+  "prompts": []
+}

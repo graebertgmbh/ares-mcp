@@ -1,0 +1,36 @@
+;; Helpers for the example setup scripts. Load this first, then the scenario script.
+(defun ex:layer (name col)
+  (if (not (tblsearch "LAYER" name))
+    (entmake (list '(0 . "LAYER") '(100 . "AcDbSymbolTableRecord") '(100 . "AcDbLayerTableRecord")
+                   (cons 2 name) '(70 . 0) (cons 62 col) '(6 . "Continuous")))))
+(defun ex:line (p1 p2 lay)
+  (entmake (list '(0 . "LINE") (cons 8 lay) (cons 10 p1) (cons 11 p2))))
+(defun ex:text (p h s lay)
+  (entmake (list '(0 . "TEXT") (cons 8 lay) (cons 10 p) (cons 40 h) (cons 1 s))))
+(defun ex:circle (p r lay)
+  (entmake (list '(0 . "CIRCLE") (cons 8 lay) (cons 10 p) (cons 40 r))))
+(defun ex:rect (x1 y1 x2 y2 lay)
+  (entmake (list '(0 . "LWPOLYLINE") '(100 . "AcDbEntity") (cons 8 lay) '(100 . "AcDbPolyline")
+                 '(90 . 4) '(70 . 1)
+                 (list 10 x1 y1) (list 10 x2 y1) (list 10 x2 y2) (list 10 x1 y2))))
+;; Block definition with attribute definitions. tags: list of (tag prompt default x y)
+(defun ex:defblock (name geom tags)
+  (entmake (list '(0 . "BLOCK") (cons 2 name) (cons 70 (if tags 2 0)) '(10 0.0 0.0 0.0)))
+  (foreach g geom (entmake g))
+  (foreach a tags
+    (entmake (list '(0 . "ATTDEF") '(8 . "0") (list 10 (nth 3 a) (nth 4 a) 0.0) '(40 . 2.5)
+                   (cons 1 (nth 2 a)) (cons 3 (nth 1 a)) (cons 2 (nth 0 a)) '(70 . 0))))
+  (entmake '((0 . "ENDBLK"))))
+;; Block reference with attribute values. vals: list of (tag value dx dy). space: "Model" or a layout name.
+(defun ex:insert (name pt lay vals space / ps)
+  (setq ps (if (/= space "Model") (list (cons 410 space) '(67 . 1)) '()))
+  (entmake (append (list '(0 . "INSERT") (cons 8 lay) (cons 2 name) (cons 10 pt) (cons 66 (if vals 1 0))) ps))
+  (if vals
+    (progn
+      (foreach v vals
+        (entmake (append (list '(0 . "ATTRIB") (cons 8 lay)
+                               (list 10 (+ (car pt) (nth 2 v)) (+ (cadr pt) (nth 3 v)) 0.0) '(40 . 2.5)
+                               (cons 1 (nth 1 v)) (cons 2 (nth 0 v)) '(70 . 0))
+                         ps)))
+      (entmake (append '((0 . "SEQEND")) ps)))))
+(princ)

@@ -1,0 +1,14 @@
+name: Agent capability request
+description: A CAD task you'd like AI agents to be able to do in ARES
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes: { label: What should the agent be able to do?, placeholder: "e.g. read attribute values from all title blocks in a folder of DWGs" }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why does it matter in your workflow? }
+  - type: textarea
+    id: prompt
+    attributes: { label: Example prompt you would use }

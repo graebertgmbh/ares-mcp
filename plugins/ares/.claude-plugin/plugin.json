@@ -1,0 +1,10 @@
+{
+  "name": "ares",
+  "version": "0.1.0",
+  "description": "AI-powered DWG automation with ARES Commander, ARES Mechanical and ARES Electrical: MCP connection plus skills for drafting, batch processing, data extraction and QA.",
+  "author": { "name": "Graebert GmbH", "url": "https://www.graebert.com" },
+  "homepage": "https://github.com/graebertgmbh/ares-mcp",
+  "repository": "https://github.com/graebertgmbh/ares-mcp",
+  "license": "MIT",
+  "keywords": ["dwg", "cad", "ares", "dwg-automation", "mechanical", "mcp"]
+}

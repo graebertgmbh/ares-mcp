@@ -1,0 +1,32 @@
+name: Bug / connection problem
+description: Something doesn't work when connecting an AI assistant to ARES
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Before filing: is ARES running, and does `MCPSTATUS` report the server as started?"
+  - type: input
+    id: ares
+    attributes: { label: ARES product and version, placeholder: "ARES Commander 2027 SP2" }
+    validations: { required: true }
+  - type: dropdown
+    id: os
+    attributes: { label: Operating system, options: [Windows, macOS, Linux] }
+    validations: { required: true }
+  - type: input
+    id: client
+    attributes: { label: AI assistant / MCP client and version, placeholder: "Claude Desktop 1.x, Claude Code, Codex, Cursor…" }
+    validations: { required: true }
+  - type: dropdown
+    id: how
+    attributes: { label: How is it connected?, options: ["Direct HTTP URL", "ares-mcp bridge (npx)", ".mcpb extension"] }
+  - type: textarea
+    id: what
+    attributes: { label: What happened, and what did you expect? }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "Bridge users: run with ARES_MCP_VERBOSE=1. Please remove any confidential drawing content."
+      render: text

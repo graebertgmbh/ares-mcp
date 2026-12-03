@@ -1,0 +1,7 @@
+﻿tag,width,height,fire_rating,layer,block,handle,flags
+D01,900,2100,EI30,A-DOOR,DOOR_SINGLE,124,
+D02,900,2100,,A-DOOR,DOOR_SINGLE,12A,empty fire_rating
+D03,1800,2100,EI60,A-DOOR-EXT,DOOR_DOUBLE,130,note: layer A-DOOR-EXT (others on A-DOOR)
+D04,1000,2100,EI30,A-DOOR,DOOR_SINGLE,136,duplicate tag D04 (x2)
+D04,1000,2100,EI30,A-DOOR,DOOR_SINGLE,13C,duplicate tag D04 (x2)
+D05,800,2000,-,A-DOOR,DOOR_SINGLE,142,"placeholder fire_rating ""-"""

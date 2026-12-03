@@ -1,0 +1,19 @@
+#,Check,Result,Count,Examples,Suggested fix,Auto-fixable
+1,Entities on layer 0,fail,3,"LINE 116, LINE 117 (1000-2000 x 1000/1200); DIMENSION 145",Move lines to A-WALL and the dimension to A-ANNO-DIMS,yes
+4,Dimensions not on A-ANNO-DIMS,fail,1,DIMENSION 145 (layer 0; 5520),Move to A-ANNO-DIMS,yes
+5,Dimension text overridden,fail,1,DIMENSION 134: measured 4000 / shown 4200,Confirm which value is right; clear the override or correct the geometry,no (needs decision)
+3,Text not using style Standard,fail,1,"TEXT 119 ""Office"" uses HandFont (arial.ttf)",Change style to Standard,yes
+7,Objects far from the origin,fail,1,"CIRCLE 11B on A-WALL at about 9000000,9000000 (r 50); extents reach 9000050,9000050 for a 6000 x 4000 plan",Delete or move after review,yes (after review)
+6a,Zero-length geometry,fail,1,"LINE 115 on A-WALL at 3000,2000",Delete,yes
+6b,Duplicate / overlapping geometry,warn,1,"LINE 110 (0,0)-(0,4000) lies on the left edge of closed POLYLINE 10F (A-WALL)",Delete LINE 110 if it is a duplicate,yes (after review)
+13,Near-miss ends (tolerance 1 mm),warn,1,"LINE 114 ends at 240,240.6; LINE 111 starts at 240,240 (gap 0.6 mm)",Close the gap (move end to 240,240),yes
+14a,Overlapping annotation,fail,1,"TEXT 119 ""Office"" and TEXT 11A ""Room 1.01"" overlap (75%)",Move or delete one label,manual
+14b,Dimension text too small for the drawing scale,warn,3,"DIMENSIONS 123, 134, 145: text height 2.5 drawing units, DIMSCALE 1 (ISO-25), in a 6000 x 4000 mm plan; text not visible in the render",Set dimension scale to the plot scale (e.g. 50 at 1:50),yes (needs plot scale)
+8a,Unused blocks,warn,1,OLD_LOGO (0 references; contains 1 CIRCLE on layer 0),Purge,yes
+8b,Unused layers,warn,1,TEMP (0 entities; not used in block definitions),Purge,yes
+2,Layers not in the standard,warn,1,TEMP (unused); 0 and Defpoints are system layers,Purge TEMP,yes
+9,Missing xrefs / images,pass,0,No xrefs,,
+11,Colour not ByLayer,pass,0,All 15 entities ByLayer,,
+12,Open polylines where closed expected,pass,0,POLYLINE 10F is closed (24 m²); inner wall outline is 4 LINEs (see 13),,
+10,Title block attributes,not run,,No title block or block references in the drawing,,
+15,Visual review,done,,"Render (before.png) shows the overlapping labels and dimension lines without readable text; the far object is outside the view",,

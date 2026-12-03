@@ -1,0 +1,56 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write   # GitHub Release + .mcpb assets
+  id-token: write   # npm provenance
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+
+      - name: Tag must match package.json version
+        run: |
+          PKG="v$(node -p 'require("./package.json").version')"
+          [ "$PKG" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != $PKG"; exit 1; }
+
+      - run: npm test
+      - name: Build npm packages, MCP Bundles and registry entries for every edition
+        run: npm run package
+
+      - name: Publish npm packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          for d in dist/packages/*/; do
+            (cd "$d" && npm publish --access public --provenance)
+          done
+
+      - name: GitHub Release with .mcpb bundles and skill zips
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*-mcp-*.mcpb dist/*-mcp-*.mcpb.sha256 dist/skills/*.zip \
+            --title "ARES MCP ${GITHUB_REF_NAME#v}" --generate-notes
+
+      - name: Publish to the MCP Registry (com.graebert namespace, DNS auth)
+        env:
+          MCP_REGISTRY_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+        run: |
+          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          PUB="$PWD/mcp-publisher"
+          "$PUB" login dns --domain graebert.com --private-key "$MCP_REGISTRY_PRIVATE_KEY"
+          for d in dist/registry/*/; do
+            (cd "$d" && "$PUB" validate && "$PUB" publish)
+          done
+          curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=com.graebert" | head -c 3000

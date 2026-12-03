@@ -1,0 +1,9 @@
+time,drawing,layout,handle,mode,status,detail
+"2026-12-03 21:37:58","NONAME_9.dwg","Sheet1","118","dry-run","would change","REVISION B -> D; DATE 2026-11-01 -> 2026-12-04; APPROVED (empty) -> R. Smith"
+"2026-12-03 21:38:05","NONAME_9.dwg","","","apply","failed","invalid date (YYYY-MM-DD)"
+"2026-12-03 21:38:05","NONAME_9.dwg","","","apply","failed","approver is empty"
+"2026-12-03 21:38:06","NONAME_9.dwg","","","apply","failed","invalid revision (1-2 letters)"
+"2026-12-03 21:38:06","NONAME_9.dwg","","","apply","skipped","no block TITLEBLOCK_A1 in drawing"
+"2026-12-03 21:38:11","NONAME_9.dwg","Sheet1","118","apply","done","REVISION B -> D; DATE 2026-11-01 -> 2026-12-04; APPROVED (empty) -> R. Smith"
+"2026-12-03 21:38:12","NONAME_9.dwg","Sheet1","118","apply","skipped","already up to date"
+"2026-12-03 21:38:12","NONAME_9.dwg","Sheet1","118","dry-run","skipped","already up to date"

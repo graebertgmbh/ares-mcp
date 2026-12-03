@@ -1,0 +1,63 @@
+{
+  "$comment": "One bridge, one listing per ARES edition. Each enabled edition gets its own npm package, MCP Bundle and MCP Registry entry, all pointing at the same local endpoint. Descriptions are what registries, Claude Desktop's extension directory and AI agents see, so name the edition's extra capabilities. Capabilities marked TODO(confirm) are unverified against a live tool list (npm run gen-tools -- --edition <id>).",
+  "editions": [
+    {
+      "id": "commander",
+      "enabled": true,
+      "product": "ARES Commander",
+      "mcpName": "com.graebert/ares-commander",
+      "npmName": "@graebert/ares-mcp",
+      "bundleName": "ares-commander",
+      "serverInfoMatch": "commander|ares",
+      "description": "AI-powered DWG automation: create, edit and batch-process DWG drawings in ARES Commander.",
+      "longDescription": "Lets AI assistants create and edit real, editable 2D/3D DWG geometry in ARES Commander from natural language, images, PDFs and sketches — and automate repetitive drafting across drawings.",
+      "extraCapabilities": [],
+      "keywords": [
+        "dwg",
+        "dwg-automation",
+        "cad",
+        "ares-commander",
+        "drafting",
+        "autocad-alternative"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "enabled": true,
+      "product": "ARES Mechanical",
+      "mcpName": "com.graebert/ares-mechanical",
+      "npmName": "@graebert/ares-mechanical-mcp",
+      "bundleName": "ares-mechanical",
+      "serverInfoMatch": "mechanical",
+      "description": "AI-powered DWG automation: create, edit and batch-process DWG drawings in ARES Mechanical.",
+      "longDescription": "Lets AI assistants create and edit real, editable 2D/3D DWG geometry in ARES Mechanical from natural language, images, PDFs and sketches — and automate repetitive drafting across drawings.",
+      "extraCapabilities": [],
+      "keywords": [
+        "dwg",
+        "dwg-automation",
+        "cad",
+        "mechanical-engineering",
+        "ares-mechanical"
+      ]
+    },
+    {
+      "id": "electrical",
+      "enabled": true,
+      "product": "ARES Electrical",
+      "mcpName": "com.graebert/ares-electrical",
+      "npmName": "@graebert/ares-electrical-mcp",
+      "bundleName": "ares-electrical",
+      "serverInfoMatch": "electrical",
+      "description": "AI-powered DWG automation: create, edit and batch-process DWG drawings in ARES Electrical.",
+      "longDescription": "Lets AI assistants create and edit real, editable 2D/3D DWG geometry in ARES Electrical from natural language, images, PDFs and sketches — and automate repetitive drafting across drawings.",
+      "extraCapabilities": [],
+      "keywords": [
+        "dwg",
+        "dwg-automation",
+        "cad",
+        "electrical",
+        "ares-electrical"
+      ]
+    }
+  ]
+}

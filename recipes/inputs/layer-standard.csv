@@ -1,0 +1,8 @@
+name,colour,linetype,lineweight_mm,description
+A-WALL,1,Continuous,0.50,Walls
+A-DOOR,3,Continuous,0.25,Doors
+A-GLAZ,4,Continuous,0.25,Windows and glazing
+A-FURN,8,Continuous,0.18,Furniture
+A-ANNO-DIMS,2,Continuous,0.18,Dimensions
+A-ANNO-TEXT,7,Continuous,0.25,Text and labels
+A-GRID,9,CENTER,0.18,Grid lines
