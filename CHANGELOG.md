@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-04)
 
 - Setup guide for the built-in MCP server of ARES Commander, ARES Mechanical and ARES Electrical 2027 SP2: `MCPSTART` / `MCPSTATUS` / `MCPSTOP`, client snippets and changing the port.
 - Connector `@graebert/ares-mcp` as an npm package and MCP Bundle, and the MCP Registry entry `com.graebert/ares-commander`. ARES Mechanical and ARES Electrical have their own connectors with the same tools: `@graebert/ares-mechanical-mcp` (`com.graebert/ares-mechanical`) and `@graebert/ares-electrical-mcp` (`com.graebert/ares-electrical`), each also as an MCP Bundle. It gives friendly errors, waits for ARES at start-up and recovers sessions.
