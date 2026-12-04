@@ -45,9 +45,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && { echo "release exists, skipped"; exit 0; }
-          gh release create "$GITHUB_REF_NAME" dist/*-mcp-*.mcpb dist/*-mcp-*.mcpb.sha256 dist/skills/*.zip \
-            --title "ARES MCP ${GITHUB_REF_NAME#v}" --generate-notes
+          # On a re-run, replace the assets: the registry entries carry the checksums of this run's bundles.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*-mcp-*.mcpb dist/*-mcp-*.mcpb.sha256 dist/skills/*.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*-mcp-*.mcpb dist/*-mcp-*.mcpb.sha256 dist/skills/*.zip \
+              --title "ARES MCP ${GITHUB_REF_NAME#v}" --generate-notes
+          fi
 
       - name: Publish to the MCP Registry (com.graebert namespace, DNS auth)
         env:
