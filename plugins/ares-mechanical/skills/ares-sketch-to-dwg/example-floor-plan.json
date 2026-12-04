@@ -1,0 +1,23 @@
+{
+  "$comment": "Example spec for ares-sketch-to-dwg: write one like this from the source, confirm it with the user, then draw from it. Values are in drawing units.",
+  "source": "Hand sketch of a single room; all dimensions written on the sketch",
+  "units": "mm",
+  "scale": "1:50",
+  "origin": "lower-left outside corner of the walls at 0,0",
+  "layers": { "walls": "Walls", "openings": "Openings", "dimensions": "Dims", "text": "Text" },
+  "walls": {
+    "outline": { "type": "rectangle", "width": 6000, "height": 4000, "measure": "outside", "basis": "written" },
+    "thickness": { "value": 240, "basis": "written" }
+  },
+  "openings": [
+    { "type": "door", "wall": "south", "width": 900, "position": "centred", "basis": "written" }
+  ],
+  "dimensions": ["overall width", "overall height", "door chain on the south wall"],
+  "labels": [{ "text": "Office", "position": "room centre" }],
+  "checks": {
+    "outlines closed": true,
+    "inner clear size": "5520 x 3520",
+    "wall area (plan, door opening excluded)": "4,353,600 mm² = 6000×4000 − 5520×3520 − 900×240",
+    "doors": 1
+  }
+}

@@ -27,6 +27,7 @@ ARES 2027 SP2 has a **built-in MCP server**. Your AI assistant gets direct acces
 | Batch processing, data extraction, QA checks | ✅ | ✅ | ✅ |
 | MCP Registry name | `com.graebert/ares-commander` | `com.graebert/ares-mechanical` | `com.graebert/ares-electrical` |
 | npm package (stdio clients) | `@graebert/ares-mcp` | `@graebert/ares-mechanical-mcp` | `@graebert/ares-electrical-mcp` |
+| Claude Code plugin | `ares@graebert` | `ares-mechanical@graebert` | `ares-electrical@graebert` |
 
 ARES Commander, ARES Mechanical and ARES Electrical 2027 SP2 have the same built-in MCP server and tools. Each edition has its own connector with those tools: `@graebert/ares-mcp` (Commander), `@graebert/ares-mechanical-mcp` (Mechanical) and `@graebert/ares-electrical-mcp` (Electrical). The skills below work with all three.
 
@@ -68,7 +69,7 @@ The address is `http://localhost:19400/mcp` by default. If you [changed the port
 /plugin install ares@graebert
 ```
 
-This installs the ARES connection plus the [agent skills](#agent-skills) for DWG automation. To install the connection only:
+For ARES Mechanical, install `ares-mechanical@graebert`; for ARES Electrical, `ares-electrical@graebert`. Each plugin installs the connection to its edition plus the [agent skills](#agent-skills) for DWG automation. To install the connection only:
 
 ```bash
 claude mcp add --scope user --transport http ares http://localhost:19400/mcp
@@ -177,7 +178,7 @@ Skills teach your AI agent *how* CAD professionals do a job, not just which butt
 | [`ares-prompt-to-pipeline`](plugins/ares/skills/ares-prompt-to-pipeline/SKILL.md) | Turn a successful agent run into a repeatable ARES API script |
 
 **Install:**
-- **Claude Code:** included in the plugin (`/plugin install ares@graebert`).
+- **Claude Code:** included in the plugin for your edition (`ares`, `ares-mechanical` or `ares-electrical` `@graebert`).
 - **Claude.ai / Claude Desktop:** download the skill `.zip` files from the [latest release](https://github.com/graebertgmbh/ares-mcp/releases/latest) and upload them under *Settings → Capabilities → Skills*.
 - **Other agents that support `SKILL.md`:** copy the skill folders into the agent's skills directory.
 

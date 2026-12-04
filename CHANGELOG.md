@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-04)
+
+- One Claude Code plugin per edition: `ares@graebert` (ARES Commander), `ares-mechanical@graebert` and `ares-electrical@graebert`. Each connects through its edition's connector, so messages name the right product, and edition-specific skills can be added later. The 7 skills are shared.
+- Release: npm versions are staged and go live after approval; the MCP Registry entries are published after that.
+
 ## 0.1.0 (2026-12-04)
 
 - Setup guide for the built-in MCP server of ARES Commander, ARES Mechanical and ARES Electrical 2027 SP2: `MCPSTART` / `MCPSTATUS` / `MCPSTOP`, client snippets and changing the port.

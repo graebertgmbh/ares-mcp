@@ -34,4 +34,4 @@ jobs:
         run: npm run package
       - name: Check plugin manifests
         run: |
-          node -e 'for (const f of [".claude-plugin/marketplace.json","plugins/ares/.claude-plugin/plugin.json","plugins/ares/.mcp.json"]) JSON.parse(require("fs").readFileSync(f,"utf8"))'
+          node -e 'const fs=require("fs"); for (const p of fs.readdirSync("plugins")) for (const f of [`plugins/${p}/.claude-plugin/plugin.json`,`plugins/${p}/.mcp.json`]) JSON.parse(fs.readFileSync(f,"utf8")); JSON.parse(fs.readFileSync(".claude-plugin/marketplace.json","utf8"))'

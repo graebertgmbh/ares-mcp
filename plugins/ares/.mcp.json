@@ -2,7 +2,10 @@
   "mcpServers": {
     "ares": {
       "command": "npx",
-      "args": ["-y", "@graebert/ares-mcp"]
+      "args": [
+        "-y",
+        "@graebert/ares-mcp"
+      ]
     }
   }
 }
