@@ -108,13 +108,16 @@ if (!snaps.length) {
   const has = (s, name) => (s.tools.some((t) => t.name === name) ? "✅" : "—");
 
   md += "## Tools\n\n";
-  md += `| Tool | What it does | Parameters | ${snaps.map((s) => product(s.edition)).join(" | ")} |\n`;
-  md += `|---|---|---|${snaps.map(() => ":-:").join("|")}|\n`;
+  // Edition columns come right after the tool name: GitHub scrolls wide tables, and the long
+  // descriptions would otherwise push them out of view. Short headers keep them narrow.
+  const short = (id) => product(id).replace(/^ARES /, "");
+  md += `| Tool | ${snaps.map((s) => short(s.edition)).join(" | ")} | What it does | Parameters |\n`;
+  md += `|---|${snaps.map(() => ":-:").join("|")}|---|---|\n`;
   const ordered = [...all.values()].sort(
     (a, b) => Number(!baseNames.has(a.name)) - Number(!baseNames.has(b.name)) || a.name.localeCompare(b.name),
   );
   for (const t of ordered) {
-    md += `| \`${t.name}\` | ${esc(t.description)} | ${params(t.inputSchema)} | ${snaps.map((s) => has(s, t.name)).join(" | ")} |\n`;
+    md += `| \`${t.name}\` | ${snaps.map((s) => has(s, t.name)).join(" | ")} | ${esc(t.description)} | ${params(t.inputSchema)} |\n`;
   }
   for (const s of snaps.slice(1)) {
     const extra = s.tools.filter((t) => !baseNames.has(t.name)).length;
