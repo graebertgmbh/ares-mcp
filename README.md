@@ -103,6 +103,13 @@ For ARES Mechanical, use `@graebert/ares-mechanical-mcp`; for ARES Electrical, `
 url = "http://localhost:19400/mcp"
 enabled = true
 ```
+
+Or as a Codex plugin, with the skills included (use `ares-mechanical@graebert` or `ares-electrical@graebert` for the other editions):
+
+```bash
+codex plugin marketplace add graebertgmbh/ares-mcp
+codex plugin add ares@graebert
+```
 </details>
 
 <details>
@@ -146,6 +153,12 @@ Or `~/.cursor/mcp.json`:
 
 ```json
 { "mcpServers": { "ares": { "httpUrl": "http://localhost:19400/mcp" } } }
+```
+
+Or as a Gemini CLI extension for ARES Commander, with the skills included:
+
+```bash
+gemini extensions install https://github.com/graebertgmbh/ares-mcp
 ```
 </details>
 
