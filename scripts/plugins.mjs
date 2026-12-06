@@ -61,7 +61,8 @@ for (const p of plugins) {
       keywords: p.keywords,
     }),
   );
-  put(`${p.dir}/.mcp.json`, json({ mcpServers: { [p.name]: { command: "npx", args: ["-y", p.e.npmName] } } }));
+  // Pinned to this release, so the plugin runs exactly the connector version that was reviewed and released.
+  put(`${p.dir}/.mcp.json`, json({ mcpServers: { [p.name]: { command: "npx", args: ["-y", `${p.e.npmName}@${version}`] } } }));
 
   if (p.dir === "plugins/ares") continue;
   for (const s of shared) {

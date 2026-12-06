@@ -8,7 +8,7 @@ description: Use when the user wants DWG layers cleaned up or brought in line wi
 Follow **ares-dwg-automation** for orientation, safety and batch rules.
 
 ## 1. Get the standard
-- Use the standard the user provides (table, CSV, DWT or a reference drawing). If there is none, offer `templates/layer-standard-example.csv` as a starting point. Say that it is only an example.
+- Use the standard the user provides (table, CSV, DWT or a reference drawing). If there is none, offer the example in `templates/layer-standard-example.md` as a starting point. Say that it is only an example.
 - Load it into a table: name, colour, linetype, lineweight, plot yes/no, description.
 
 ## 2. Inventory the drawing

@@ -1,5 +1,10 @@
 # Changelog
 
+
+## Unreleased
+
+- Claude Code plugins start the connector version of their release (`npx -y @graebert/ares-mcp@<version>`), so a plugin always runs the reviewed version.
+- The example layer standard is now Markdown (`templates/layer-standard-example.md`); plugin directories accept only text formats.
 ## 0.1.1 (2026-12-04)
 
 - One Claude Code plugin per edition: `ares@graebert` (ARES Commander), `ares-mechanical@graebert` and `ares-electrical@graebert`. Each connects through its edition's connector, so messages name the right product, and edition-specific skills can be added later. The 7 skills are shared.
