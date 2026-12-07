@@ -163,7 +163,19 @@ gemini extensions install https://github.com/graebertgmbh/ares-mcp
 </details>
 
 <details>
-<summary><b>Google Antigravity, Microsoft Copilot and any other MCP client</b></summary>
+<summary><b>Google Antigravity</b></summary>
+
+`~/.gemini/config/mcp_config.json` (in the Antigravity App: *Customizations → Installed → MCP Servers → Copy Config File Path*):
+
+```json
+{ "mcpServers": { "ares": { "serverUrl": "http://localhost:19400/mcp" } } }
+```
+
+Restart Antigravity afterwards. See the [Antigravity MCP docs](https://antigravity.google/docs/mcp).
+</details>
+
+<details>
+<summary><b>Microsoft Copilot and any other MCP client</b></summary>
 
 If the client accepts an HTTP/Streamable-HTTP URL, use `http://localhost:19400/mcp`. Otherwise use the stdio connector:
 
