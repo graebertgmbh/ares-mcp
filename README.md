@@ -192,6 +192,8 @@ Skills teach your AI agent *how* CAD professionals do a job, not just which butt
 
 **Install:**
 - **Claude Code:** included in the plugin for your edition (`ares`, `ares-mechanical` or `ares-electrical` `@graebert`).
+- **Codex:** included in the Codex plugin for your edition ([see Codex](#connect-your-assistant)).
+- **Gemini CLI:** included in the Gemini CLI extension (ARES Commander).
 - **Claude.ai / Claude Desktop:** download the skill `.zip` files from the [latest release](https://github.com/graebertgmbh/ares-mcp/releases/latest) and upload them under *Settings → Capabilities → Skills*.
 - **Other agents that support `SKILL.md`:** copy the skill folders into the agent's skills directory.
 
