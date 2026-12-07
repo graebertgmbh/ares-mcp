@@ -158,7 +158,7 @@ Or `~/.cursor/mcp.json`:
 Or as a Gemini CLI extension for ARES Commander, with the skills included:
 
 ```bash
-gemini extensions install https://github.com/graebertgmbh/ares-mcp --ref main
+gemini extensions install https://github.com/graebertgmbh/ares-mcp
 ```
 </details>
 
