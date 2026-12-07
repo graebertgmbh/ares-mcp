@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 (2026-12-07)
 
 - Claude Code plugins start the connector version of their release (`npx -y @graebert/ares-mcp@<version>`), so a plugin always runs the reviewed version.
 - The example layer standard is now Markdown (`templates/layer-standard-example.md`); plugin directories accept only text formats.

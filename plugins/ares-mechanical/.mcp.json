@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@graebert/ares-mechanical-mcp@0.1.1"
+        "@graebert/ares-mechanical-mcp@0.1.2"
       ]
     }
   }

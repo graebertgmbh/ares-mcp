@@ -12,7 +12,7 @@
       "name": "ares",
       "source": "./plugins/ares",
       "description": "Connects Claude Code to ARES Commander (MCP) and adds skills for reliable DWG automation.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "design",
       "keywords": [
         "dwg",
@@ -29,7 +29,7 @@
       "name": "ares-mechanical",
       "source": "./plugins/ares-mechanical",
       "description": "Connects Claude Code to ARES Mechanical (MCP) and adds skills for reliable DWG automation.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "design",
       "keywords": [
         "dwg",
@@ -45,7 +45,7 @@
       "name": "ares-electrical",
       "source": "./plugins/ares-electrical",
       "description": "Connects Claude Code to ARES Electrical (MCP) and adds skills for reliable DWG automation.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "design",
       "keywords": [
         "dwg",

@@ -1,6 +1,6 @@
 {
   "name": "ares-electrical",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "AI-powered DWG automation with ARES Electrical: MCP connection plus skills for drafting, batch processing, data extraction and QA.",
   "author": {
     "name": "Graebert GmbH",
