@@ -69,7 +69,7 @@ The address is `http://localhost:19400/mcp` by default. If you [changed the port
 /plugin install ares@graebert
 ```
 
-For ARES Mechanical, install `ares-mechanical@graebert`; for ARES Electrical, `ares-electrical@graebert`. Each plugin installs the connection to its edition plus the [agent skills](#agent-skills) for DWG automation. To install the connection only:
+For ARES Mechanical, install `ares-mechanical@graebert`; for ARES Electrical, `ares-electrical@graebert`. For your Revit drawings in ARES Neo, install `ares-neo@graebert` (see [ARES Neo MCP](https://github.com/graebertgmbh/aresneo-mcp)). Each ARES plugin installs the connection to its edition plus the [agent skills](#agent-skills) for DWG automation. To install the connection only:
 
 ```bash
 claude mcp add --scope user --transport http ares http://localhost:19400/mcp

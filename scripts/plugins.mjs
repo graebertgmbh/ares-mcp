@@ -21,7 +21,7 @@ import { join } from "node:path";
 
 const check = process.argv.includes("--check");
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
-const { editions } = JSON.parse(readFileSync("editions.json", "utf8"));
+const { editions, marketplacePlugins = [] } = JSON.parse(readFileSync("editions.json", "utf8"));
 const SHARED = "plugins/ares/skills";
 const REPO = "https://github.com/graebertgmbh/ares-mcp";
 const json = (o) => JSON.stringify(o, null, 2) + "\n";
@@ -122,7 +122,7 @@ put(
   json({
     name: "graebert",
     owner: { name: "Graebert GmbH", url: "https://www.graebert.com" },
-    metadata: { description: "Official Graebert plugins: AI-powered DWG automation with ARES." },
+    metadata: { description: "Official Graebert plugins: AI-powered DWG automation with ARES, and your ARES Neo drawings in AI assistants." },
     plugins: plugins.map((p) => ({
       name: p.name,
       source: `./${p.dir}`,
@@ -130,7 +130,7 @@ put(
       version,
       category: "design",
       keywords: p.keywords,
-    })),
+    })).concat(marketplacePlugins),
   }),
 );
 
