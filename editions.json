@@ -59,5 +59,16 @@
         "ares-electrical"
       ]
     }
+  ],
+  "$commentMarketplace": "Plugins that live in other repositories but are listed in the graebert marketplace. Each needs a public source repository.",
+  "marketplacePlugins": [
+    {
+      "name": "ares-neo",
+      "source": { "source": "git-subdir", "url": "https://github.com/graebertgmbh/aresneo-mcp.git", "path": "plugins/ares-neo", "ref": "main" },
+      "description": "Connects Claude Code to ARES Neo (hosted MCP) and adds skills for models, review, drawing sets, processing config and model data.",
+      "version": "0.1.0",
+      "category": "design",
+      "keywords": ["ares-neo", "revit", "bim", "drawings", "sheets", "review", "annotation", "mcp"]
+    }
   ]
 }
