@@ -35,6 +35,7 @@ Confirm this spec with the user before writing code.
 
 ## 3. Test
 - Load a generated LISP file with the tools' load-LISP-file function if there is one, rather than LISP `(load)`, which can ask whether to trust the file's folder. Without one, run the file's code as LISP expressions, or have the user load it once with `APPLOAD`. If you tested it as expressions, tell the user, and ask them to run the file once through `APPLOAD` before relying on it.
+- LISP sent by an agent can run restricted: defining a command (`c:` function) and file access (opening, finding or listing files, so also the CSV log) are refused. If so, test the functions that don't need them first, then ask for full access for the load and the logged runs; the user confirms it in the program. Say which runs had full access.
 - Run it on 2–3 sample drawings, including one edge case (a missing block, an odd layer). Compare with the interactive result. If only one drawing is open, test the edge cases by input instead (a block name that doesn't exist, an invalid value) and check that they change nothing.
 - Run it twice with the same values to prove it is idempotent.
 - Keep one sample input with its expected result (counts, areas, a CSV) next to the script as a smoke test, so anyone can check the pipeline still works after an ARES update.
