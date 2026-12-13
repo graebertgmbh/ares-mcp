@@ -33,8 +33,8 @@ Ask only for what you can't infer, and state your assumptions:
 - Check every tool result for open dialogs (`_modals`) or a blocked or busy status. You can't close a dialog yourself: stop and ask the user to close it, then check the drawing state again.
 - Before changing a property, make sure the value is plausible for it (e.g. positive sizes, existing layer names). Some invalid values open a blocking dialog instead of returning an error.
 - Commands that ask for a file (loading linetypes, inserting files, scripts): use the command-line version (e.g. `-LINETYPE`) and answer the file prompt with a full file name, never an empty answer. From LISP the prompt stays on the command line. Run step by step as a command, the prompt opens a file dialog while the `FILEDIA` system variable is 1, and nobody can answer it through MCP: set `FILEDIA` to 0 first and restore it afterwards (log it in the stage log).
-- Before loading a linetype, check whether it is already loaded. If not, load it from the drawing's linetype file (e.g. the metric `.lin` file for mm drawings) with `FILEDIA` 0, and read the linetype table back.
-- Plot scale for annotation: draw geometry at full size and scale the annotation for the plot (e.g. `DIMSCALE` 5 at 1:5, so 2.5 mm text plots at 2.5 mm). Not every annotation follows that factor: centre marks, for example, can take their size directly from `DIMCEN` in drawing units. Read the size back and check what it is on paper. Entities keep the scale they were made with after you restore the system variable; check that too.
+- Before loading a linetype, check whether it is already loaded. If not, load it from the drawing's linetype file (e.g. the metric `.lin` file for mm drawings) with `FILEDIA` 0, and read the linetype table back. If the file prompt offers no default, answer with the bare file name: the program searches its support folders. Don't look for the file from LISP: in restricted LISP, functions that touch files or folders (finding a file, listing a folder) are refused.
+- Plot scale for annotation: draw geometry at full size and scale the annotation for the plot (e.g. `DIMSCALE` 5 at 1:5, so 2.5 mm text plots at 2.5 mm). Not every annotation follows that factor: centre marks, for example, can take their size directly from `DIMCEN` in drawing units. Read the size back and check what it is on paper. Entities keep the scale they were made with after you restore the system variable; check that too. Depending on the program and version, a centre mark is drawn as loose lines or as one centre-mark object per circle: check that each hole centre has one, rather than counting lines.
 
 ## 4. Build incrementally and verify
 
@@ -68,3 +68,12 @@ When a workflow succeeds and will be needed again, offer to:
 ## 7. Report clearly
 
 End with what was created or changed (counts per layer or type), the assumptions you made, and anything left for the user to check.
+
+## AutoLISP in ARES (dialect notes)
+
+- ARES runs AutoLISP / Visual LISP, not Common Lisp. There is no `let`, `let*`, `stringp`, `string-lessp`, `loop`, `format` or `defvar`. Declare locals after `/` in `defun` and use `setq`; test types with `(= (type x) 'STR)`; compare strings with `<` or `=`; sort with `vl-sort`; build strings with `strcat`, `itoa`, `rtos`.
+- "Error: No function" means you called a function that does not exist. Check the name instead of retrying variations.
+- When values are computed, build entity data with `list` and `cons`: `(cons 8 lay)`, `(list 10 x y 0.0)`. A quoted list such as `'(10 x y)` does not evaluate `x` and `y`.
+- Prefer entity-level functions (`entmake`, `entmod`, `entget`, `ssget "X"`) over `(command ...)`, which can leave ARES waiting for input.
+- Wrap risky code in `vl-catch-all-apply`, try it on one entity first, and read the result back before doing the rest.
+- Rename layers and other table records with the rename command, `(command "_.-RENAME" "_LAYER" old new)`, not with `entmod` on group code 2. In current ARES builds an `entmod` rename breaks the table's name lookup: `tblsearch`, `tblobjname` and `vla-item` miss the renamed record and sometimes other records, and putting entities on the new name creates a second layer with that name. With full access `vla-put-name` works too; agent mode refuses `vla-*` and `vlax-*`. Check the result by listing the table with `tblnext` or the layer tool.

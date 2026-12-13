@@ -31,8 +31,8 @@ Turn the table into a short structured spec (JSON or a table) before drawing any
 2. Primary outline (outer walls or part contour), using written dimensions. A wall with its openings cut out can be one closed outline, so the wall area reads straight from the drawing.
 3. Internal structure (inner walls, holes, features).
 4. Openings and features (doors, windows, slots), placed from their reference edges. Door hinge side and swing are estimates unless the source shows them; list them.
-5. Dimensions: overall dimensions first, then chains. Dimension what the source dimensioned.
-6. Text and labels from the source. Give multiline text an explicit width that fits the label, or it wraps after every word, and set the justification (e.g. middle centre for a room label placed at the room centre).
+5. Dimensions: overall dimensions first, then chains. Dimension what the source dimensioned. Turn running object snaps off (`OSMODE` 0) before placing dimensions from typed coordinates, and restore them afterwards.
+6. Text and labels from the source. Give multiline text an explicit width that fits the label, or it wraps after every word, and set the justification (e.g. middle centre for a room label placed at the room centre). Changing the justification after creation keeps the text where it is and moves the insertion point, so set the position again and read it back.
 
 Dimensions placed from picked coordinates are not associative. Say so if the user expects them to follow later edits.
 
