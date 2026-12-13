@@ -68,3 +68,12 @@ When a workflow succeeds and will be needed again, offer to:
 ## 7. Report clearly
 
 End with what was created or changed (counts per layer or type), the assumptions you made, and anything left for the user to check.
+
+## AutoLISP in ARES (dialect notes)
+
+- ARES runs AutoLISP / Visual LISP, not Common Lisp. There is no `let`, `let*`, `stringp`, `string-lessp`, `loop`, `format` or `defvar`. Declare locals after `/` in `defun` and use `setq`; test types with `(= (type x) 'STR)`; compare strings with `<` or `=`; sort with `vl-sort`; build strings with `strcat`, `itoa`, `rtos`.
+- "Error: No function" means you called a function that does not exist. Check the name instead of retrying variations.
+- When values are computed, build entity data with `list` and `cons`: `(cons 8 lay)`, `(list 10 x y 0.0)`. A quoted list such as `'(10 x y)` does not evaluate `x` and `y`.
+- Prefer entity-level functions (`entmake`, `entmod`, `entget`, `ssget "X"`) over `(command ...)`, which can leave ARES waiting for input.
+- Wrap risky code in `vl-catch-all-apply`, try it on one entity first, and read the result back before doing the rest.
+- Rename layers and other table records with the rename command, `(command "_.-RENAME" "_LAYER" old new)`, not with `entmod` on group code 2. In current ARES builds an `entmod` rename breaks the table's name lookup: `tblsearch`, `tblobjname` and `vla-item` miss the renamed record and sometimes other records, and putting entities on the new name creates a second layer with that name. With full access `vla-put-name` works too; agent mode refuses `vla-*` and `vlax-*`. Check the result by listing the table with `tblnext` or the layer tool.
