@@ -122,7 +122,7 @@ put(
   json({
     name: "graebert",
     owner: { name: "Graebert GmbH", url: "https://www.graebert.com" },
-    metadata: { description: "Official Graebert plugins: AI-powered DWG automation with ARES, and your ARES Neo drawings in AI assistants." },
+    metadata: { description: "Official Graebert plugins: AI-powered DWG automation with ARES, and your ARES Kudo files and ARES Neo drawings in AI assistants." },
     plugins: plugins.map((p) => ({
       name: p.name,
       source: `./${p.dir}`,
