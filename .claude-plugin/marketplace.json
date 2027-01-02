@@ -5,7 +5,7 @@
     "url": "https://www.graebert.com"
   },
   "metadata": {
-    "description": "Official Graebert plugins: AI-powered DWG automation with ARES, and your ARES Neo drawings in AI assistants."
+    "description": "Official Graebert plugins: AI-powered DWG automation with ARES, and your ARES Kudo files and ARES Neo drawings in AI assistants."
   },
   "plugins": [
     {
@@ -55,6 +55,27 @@
         "mcp",
         "electrical",
         "ares-electrical"
+      ]
+    },
+    {
+      "name": "ares-kudo",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/graebertgmbh/areskudo-mcp.git",
+        "path": "plugins/ares-kudo",
+        "ref": "main"
+      },
+      "description": "Connects Claude Code to ARES Kudo (hosted MCP) and adds skills for files, sharing, automation and review.",
+      "version": "0.1.0",
+      "category": "design",
+      "keywords": [
+        "ares-kudo",
+        "kudo",
+        "cad",
+        "dwg",
+        "mcp",
+        "cloud-storage",
+        "file-sharing"
       ]
     },
     {
